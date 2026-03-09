@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: fashion-office-backend
+
+  # Profiles: dùng 'dev' cho local, 'prod' khi deploy
+  profiles:
+    active: dev
+
+  # Datasource - MySQL config
+  datasource:
+    url: jdbc:mysql://localhost:3306/fashion_mens_office?useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8
+    username: root
+    password: 1234   # Thay bằng password thật của bạn. Nếu rỗng thì để "" hoặc bỏ dòng
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    hikari:  # Pool config - rất quan trọng cho hiệu suất
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000          # ms
+      connection-timeout: 20000    # ms
+      max-lifetime: 1800000        # 30 phút
+
+  # JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: none               # Không tự tạo bảng, dùng Flyway
+    show-sql: true                 # Log câu SQL (rất hữu ích debug)
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect  # Dialect cho MySQL 8+
+        jdbc.time_zone: Asia/Ho_Chi_Minh
+
+  # Flyway - Migration tool (bật để chạy schema tự động)
+  flyway:
+    enabled: true                    # Bật Flyway
+    baseline-on-migrate: true        # Tự baseline nếu DB đã có bảng cũ
+    validate-on-migrate: true        # Kiểm tra checksum file migration cũ
+    locations: classpath:db/migration  # Thư mục chứa file V1__...sql
+    # out-of-order: true             # (optional) cho phép chạy file cũ nếu cần
+
+  # Tắt banner Spring Boot cho console sạch
+  main:
+    banner-mode: off
+
+server:
+  port: 8080
+
+# Logging - chi tiết cho dev, tắt bớt cho prod
+logging:
+  level:
+    root: INFO
+    org.springframework: INFO
+    com.tung.fashionoffice: DEBUG
+    org.hibernate.SQL: DEBUG           # Log câu SQL
+    org.hibernate.orm.jdbc.bind: TRACE # Log giá trị bind param (rất hữu ích debug query)
+    org.flywaydb: DEBUG                # Log Flyway chi tiết
+    org.springframework.security: INFO # Log Security (có thể tăng lên DEBUG nếu cần)

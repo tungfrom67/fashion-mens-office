@@ -1,0 +1,18 @@
+CREATE TABLE addresses (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    full_name VARCHAR(150) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    address_line TEXT NOT NULL,
+    ward VARCHAR(100),
+    district VARCHAR(100),
+    province VARCHAR(100) NOT NULL,
+    postal_code VARCHAR(20),
+    is_default BOOLEAN DEFAULT FALSE,
+    address_type ENUM('SHIPPING', 'BILLING') DEFAULT 'SHIPPING',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP NULL DEFAULT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_user_id (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
